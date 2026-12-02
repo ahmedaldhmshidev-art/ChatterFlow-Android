@@ -2,218 +2,185 @@
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/Kotlin-Android-purple?style=for-the-badge&logo=kotlin" />
-<img src="https://img.shields.io/badge/Firebase-Firestore-orange?style=for-the-badge&logo=firebase" />
-<img src="https://img.shields.io/badge/Architecture-MVVM-blue?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Kotlin-Android-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin Android" />
+<img src="https://img.shields.io/badge/Architecture-MVVM%20%2B%20Clean%20Architecture-02569B?style=for-the-badge" alt="Architecture" />
+<img src="https://img.shields.io/badge/Firebase-Auth%20%26%20Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" />
+<img src="https://img.shields.io/badge/DI-Hilt-2E7D32?style=for-the-badge" alt="Hilt DI" />
+<img src="https://img.shields.io/badge/UI-Material%203-6750A4?style=for-the-badge&logo=materialdesign&logoColor=white" alt="Material 3" />
+
+<br />
+
+**A real-time one-to-one Android messaging application engineered with Kotlin, Clean Architecture, MVVM, Hilt, Coroutines, StateFlow, and Firebase.**
+
+<br />
+
+<a href="https://drive.google.com/file/d/1ik90zePMXKlf1uyM5PjgALP7ASfoOx0K/view?usp=drivesdk">
+  <img src="https://img.shields.io/badge/Download%20Latest-APK-4F7CAC?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" />
+</a>
 
 </div>
 
-ChatterFlow is a real-time one-to-one messaging application for Android, built with Kotlin and Firebase.
+---
 
-The project was developed to practice building a complete Android application with user authentication, real-time messaging, message status tracking, account management, and application settings.
+## Overview
+
+**ChatterFlow** is a full-featured, real-time one-to-one chat application for Android built with **Kotlin** and **Firebase**. Designed with scalability, clean separation of concerns, and responsive state management in mind, it covers the complete lifecycle of a modern messaging app—from secure user authentication and re-authentication to live message delivery states, typing indicators, unread counters, profile editing, and bilingual theming.
+
+---
+
+## Download
+
+Try the latest stable build directly on your Android device:
+
+- **Android APK:** [Download ChatterFlow APK (Google Drive)](https://drive.google.com/file/d/1ik90zePMXKlf1uyM5PjgALP7ASfoOx0K/view?usp=drivesdk)
+
+---
 
 ## Screenshots
 
 ### Authentication
-
 <p align="center">
-  <img src="screenshots/01_login.png" width="220" alt="Login screen" />
-  <img src="screenshots/02_register.png" width="220" alt="Register screen" />
+  <img src="screenshots/01_login.png" width="240" alt="Login Screen" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="screenshots/02_register.png" width="240" alt="Register Screen" />
 </p>
 
-### Users and Chat
-
+### Users & Real-Time Chat
 <p align="center">
-  <img src="screenshots/03_users.png" width="220" alt="Users screen" />
-  <img src="screenshots/04_chat.png" width="220" alt="Chat screen" />
+  <img src="screenshots/03_users.png" width="240" alt="Users Screen" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="screenshots/04_chat.png" width="240" alt="Chat Screen" />
 </p>
 
-### Account and Settings
-
+### Account & Application Settings
 <p align="center">
-  <img src="screenshots/05_account.png" width="220" alt="Account screen" />
-  <img src="screenshots/06_settings.png" width="220" alt="Settings screen" />
+  <img src="screenshots/05_account.png" width="240" alt="Account Screen" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="screenshots/06_settings.png" width="240" alt="Settings Screen" />
 </p>
 
-### Message Actions
-
+### Interactive Message Actions
 <p align="center">
-  <img src="screenshots/07_message.png" width="220" alt="Message actions" />
+  <img src="screenshots/07_message.png" width="240" alt="Message Actions" />
 </p>
 
-## Features
+---
 
-### Authentication
+## Key Features
 
-* User registration and login
-* Firebase Authentication
-* Session management
-* Logout
-* Authentication error handling
+### Authentication & Security
+- User registration and login powered by **Firebase Authentication**.
+- Persistent session management and secure logout.
+- Mandatory user **re-authentication** flow prior to sensitive password updates.
+- Structured authentication error mapping with clear user feedback.
 
-### User and Chat Management
+### User Discovery & Chat Management
+- Browse all registered users and search dynamically.
+- Initiate instant one-to-one conversations using **deterministic chat IDs** for user pairs to prevent duplicate chat threads.
+- Real-time chat list displaying the latest message preview and **unread message counters**.
 
-* Display registered users
-* Search users
-* Start one-to-one conversations
-* Deterministic chat IDs for user pairs
-* Display the last message in the chat list
-* Unread message counters
+### Real-Time Messaging Experience
+- Instant bidirectional message sending and receiving via **Cloud Firestore** snapshot listeners.
+- Accurate message timestamps and automatic chronological **date separators**.
+- Full message control via long-press contextual actions: **Edit**, **Delete**, and **Copy**.
+- Real-time message delivery lifecycle tracking (**Sent**, **Delivered**, and **Seen**).
+- Live **typing indicators** synchronized per conversation.
 
-### Messaging
+### Account & Profile Management
+- View active user profile metadata.
+- Edit display name and personal bio in real time.
+- Update account password securely.
 
-* Send and receive messages in real time
-* Message timestamps
-* Date separators
-* Edit messages
-* Delete messages
-* Copy message content
-* Long-press message actions
-* Sent, delivered, and seen message states
-* Typing indicator
+### Localization & Theming
+- Full **Arabic** and **English** language support (including RTL/LTR layout adaptation).
+- **Light Mode**, **Dark Mode**, and **System Default** theme switching built on **Material 3**.
 
-### Account Management
+---
 
-* View current user information
-* Edit name and bio
-* Change password
-* Re-authentication before changing the password
-* Account logout
+## Architecture & Engineering Design
 
-### Application Settings
+**ChatterFlow** is structured around **MVVM** and **Clean Architecture** principles to decouple presentation logic from business rules and Firebase data sources:
 
-* Arabic and English language support
-* Light and dark themes
-* System theme support
+- **Presentation Layer:** Activities, Fragments, `RecyclerView` adapters, `ViewBinding`, and `ViewModel` classes exposing immutable UI state via `StateFlow`.
+- **Domain / Use Case Layer:** Encapsulated business operations (`Use Cases`) orchestrating authentication, chat initialization, messaging actions, and profile updates.
+- **Data Layer:** Repositories abstracting **Firebase Authentication** and **Cloud Firestore** operations, paired with dedicated **Mappers** to transform Firestore documents/DTOs into clean domain models.
+- **Asynchronous Execution:** Powered by **Kotlin Coroutines** and reactive streams for non-blocking I/O and real-time UI updates.
+- **Error Handling:** Centralized mapping of Firebase and network exceptions into domain/UI-friendly error types so data-layer exceptions never leak into the UI.
 
-<<div align="center"><h2>Download APK</h2><p>
-Download and try the latest APK version of ChatterFlow.
-</p><a href="https://drive.google.com/file/d/1ik90zePMXKlf1uyM5PjgALP7ASfoOx0K/view?usp=drivesdk">
-  <img src="https://img.shields.io/badge/Download-APK-4F7CAC?style=for-the-badge&logo=android&logoColor=white" alt="Download APK">
-</a></div>
-
-
-## Tech Stack
-
-| Technology              | Usage                                    |
-| ----------------------- | ---------------------------------------- |
-| Kotlin                  | Primary programming language             |
-| XML                     | UI layouts                               |
-| Android SDK             | Application platform                     |
-| Firebase Authentication | User authentication                      |
-| Cloud Firestore         | Real-time application data and messaging |
-| Kotlin Coroutines       | Asynchronous operations                  |
-| StateFlow               | UI state management                      |
-| Navigation Component    | Fragment navigation                      |
-| ViewBinding             | View access                              |
-| Material 3              | UI components and theming                |
-| MVVM                    | Application architecture                 |
-
-## Architecture
-
-ChatterFlow follows the MVVM architecture pattern and separates responsibilities between the UI, ViewModel, application operations, and data access.
-
-The main application flow is organized around:
-
-* Activities and Fragments for the UI
-* ViewModels for UI state and user interactions
-* Use Cases for application operations
-* Repositories for data access
-* Mappers for converting between data and application models
-
-Kotlin Coroutines are used for asynchronous operations, while `StateFlow` is used to expose and observe UI state.
+---
 
 ## Project Structure
 
-The project is organized into feature and responsibility-based packages:
+The codebase is modularized into feature-driven and shared architectural packages:
 
 ```text
-com.example.chatapp
+com.example.chatapp/
 │
-├── a_application
-├── a_authentication
-├── b_user_list
-├── c_listChatUser
-├── d_chat_Document
-├── e_messageChatId
-├── mapper
-├── utils
-└── MainActivity
+├── a_application/        # Application class & Dependency Injection setup
+├── a_authentication/     # Login, registration, session & re-authentication flows
+├── b_user_list/          # Registered users directory & search
+├── c_listChatUser/       # Active conversations list, last message & unread counts
+├── d_chat_Document/      # Chat room metadata, deterministic IDs & typing status
+├── e_messageChatId/      # Real-time messages, delivery states & message actions
+├── mapper/               # Data-to-domain and domain-to-data mappers
+├── utils/                # Shared helpers, error mappers, extensions & constants
+└── MainActivity.kt       # Single-activity navigation host & theme/locale management
 ```
 
-The feature packages contain the components related to their respective application areas, while shared functionality is kept in `mapper` and `utils`.
+---
 
-## Firebase
+## Firebase Integration
 
-ChatterFlow uses Firebase for authentication and real-time application data.
+| Service | Responsibilities in ChatterFlow |
+| :--- | :--- |
+| **Firebase Authentication** | User sign-up, sign-in, session persistence, credential re-authentication, and password updates. |
+| **Cloud Firestore** | Real-time synchronization of user profiles, chat documents, message streams, delivery/read receipts (`Sent` / `Delivered` / `Seen`), typing status, last message previews, and unread counters via snapshot listeners. |
 
-### Firebase Authentication
+---
 
-Firebase Authentication is used for:
+## Tech Stack
 
-* User registration
-* Login
-* Session management
-* Password changes
-* Re-authentication
+| Category | Technologies & Libraries |
+| :--- | :--- |
+| **Language & Platform** | Kotlin, Android SDK |
+| **Architecture** | MVVM, Clean Architecture (Use Cases, Repositories, Mappers) |
+| **Dependency Injection** | Hilt |
+| **Asynchronous & State** | Kotlin Coroutines, `StateFlow` |
+| **Backend & Cloud** | Firebase Authentication, Cloud Firestore |
+| **UI & Navigation** | XML Layouts, Material 3, ViewBinding, Navigation Component |
 
-### Cloud Firestore
-
-Cloud Firestore is used for application data that needs to be synchronized in real time, including:
-
-* User profiles
-* Chat documents
-* Messages
-* Message status
-* Typing indicators
-* Unread message information
-* Last message information
-
-Firestore snapshot listeners are used to observe real-time changes where required by the application.
-
-## Error Handling
-
-Firebase and application errors are mapped to application-specific error types before reaching the UI.
-
-This keeps data-source-specific error handling separated from the presentation layer and allows the UI to display appropriate messages for different operations.
+---
 
 ## Getting Started
 
-### Requirements
+### Prerequisites
+- **Android Studio** (latest stable version recommended)
+- **Android SDK** & **Kotlin**
+- A configured **Firebase Project**
 
-* Android Studio
-* Android SDK
-* Kotlin
-* A Firebase project
+### Installation & Setup
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/ahmedaldhmshidev-art/ChatterFlow-Android.git](https://github.com/ahmedaldhmshidev-art/ChatterFlow-Android.git)
+   ```
+2. **Open in Android Studio** and allow Gradle to sync dependencies.
+3. **Connect Firebase:**
+   - Create or select a project in the [Firebase Console](https://console.firebase.google.com/).
+   - Register the Android app with package name `com.example.chatapp`.
+   - Download `google-services.json` and place it inside the `app/` directory.
+   - Enable **Email/Password** sign-in under **Firebase Authentication**.
+   - Create a **Cloud Firestore** database and configure your security rules.
+4. **Build and Run** the project on an Android device or emulator.
 
-### Setup
-
-1. Clone the repository.
-
-```bash
-git clone https://github.com/ahmedaldhmshidev-art/ChatterFlow-Android.git
-```
-
-2. Open the project in Android Studio.
-
-3. Create or select a Firebase project.
-
-4. Add the Firebase configuration file to the Android application.
-
-5. Enable Firebase Authentication.
-
-6. Enable Cloud Firestore.
-
-7. Build and run the application on an Android device or emulator.
+---
 
 ## Project Status
 
-ChatterFlow is a completed personal Android project and represents the current stable version of the application.
+**Completed & Stable** — Represents the current stable release of ChatterFlow, featuring end-to-end authentication, real-time messaging, message receipts, typing indicators, profile management, and multi-language/theme customization.
 
-The current version includes authentication, user management, real-time one-to-one messaging, message management, account management, application settings, and Firebase integration.
+---
 
 ## Author
 
-Ahmed Ali Aldhmshi
-
-GitHub: [ahmedaldhmshidev-art](https://github.com/ahmedaldhmshidev-art)
+**Ahmed Ali Aldhmshi**  
+GitHub: [@ahmedaldhmshidev-art](https://github.com/ahmedaldhmshidev-art)
