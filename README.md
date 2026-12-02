@@ -38,31 +38,21 @@ Try the latest stable build directly on your Android device:
 
 ## Screenshots
 
-### Authentication
-<p align="center">
-  <img src="screenshots/01_login.png" width="240" alt="Login Screen" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="screenshots/02_register.png" width="240" alt="Register Screen" />
-</p>
+| Authentication | |
+| :---: | :---: |
+| <img src="screenshots/01_login.png" width="170" alt="Login Screen" /><br /><sub>Login Screen</sub> | <img src="screenshots/02_register.png" width="170" alt="Register Screen" /><br /><sub>Register Screen</sub> |
 
-### Users & Real-Time Chat
-<p align="center">
-  <img src="screenshots/03_users.png" width="240" alt="Users Screen" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="screenshots/04_chat.png" width="240" alt="Chat Screen" />
-</p>
+| Users & Real-Time Chat | |
+| :---: | :---: |
+| <img src="screenshots/03_users.png" width="170" alt="Users Screen" /><br /><sub>Users Directory</sub> | <img src="screenshots/04_chat.png" width="170" alt="Chat Screen" /><br /><sub>Real-Time Chat</sub> |
 
-### Account & Application Settings
-<p align="center">
-  <img src="screenshots/05_account.png" width="240" alt="Account Screen" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="screenshots/06_settings.png" width="240" alt="Settings Screen" />
-</p>
+| Account & Settings | Message Actions |
+| :---: | :---: |
+| <img src="screenshots/05_account.png" width="170" alt="Account Screen" /><br /><sub>Account Profile</sub> | <img src="screenshots/07_message.png" width="170" alt="Message Actions" /><br /><sub>Message Actions</sub> |
 
-### Interactive Message Actions
-<p align="center">
-  <img src="screenshots/07_message.png" width="240" alt="Message Actions" />
-</p>
+| Application Settings | |
+| :---: | :---: |
+| <img src="screenshots/06_settings.png" width="170" alt="Settings Screen" /><br /><sub>Settings (Language & Theme)</sub> | |
 
 ---
 
